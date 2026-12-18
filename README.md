@@ -5,6 +5,8 @@ It has an about-me section, my skills and courses, and a contact form.
 
 **Live page:** <https://saljutyli.github.io/my-cv/>
 
+![My Personal Page](docs/screenshots/page.png)
+
 ## Tech
 
 HTML · CSS · JavaScript
