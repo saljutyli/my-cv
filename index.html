@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>My Personal Page | Sulaiman Al-Jutayli</title>
+  <meta name="description" content="Sulaiman Al-Jutayli's first personal web page: about me, skills and courses, and a contact form.">
+  <link rel="stylesheet" href="ss.css">
+</head>
+<body>
+
+  <header>
+    <h1>My Personal Page</h1>
+  </header>
+
+  <nav>
+    <a href="#about">About Me</a>
+    <a href="#skills">Skills & Courses</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <section id="about" class="animate delay-1">
+    <h2>About Me</h2>
+    <img src="avatar.svg" alt="Avatar of Sulaiman" class="profile-img">
+    <p><strong>Name:</strong> Suleiman Anwar Al-Jeteili</p>
+    <p><strong>Place of Birth:</strong> Unaizah, Qassim, KSA</p>
+    <p><strong>Specialization:</strong> TVTC College Student</p>
+    <p><strong>Interests:</strong> Passionate about electronics, especially computers. Aspiring to develop useful programs.</p>
+    <p><strong>Email:</strong> <a href="mailto:saljutyli@gmail.com">saljutyli@gmail.com</a></p>
+
+    <div style="text-align: center; margin-top: 20px;">
+      <button onclick="showDate()">Show Date</button>
+      <button onclick="showInfo()">Show Info</button>
+      <button onclick="sayWelcome()">Welcome</button>
+    </div>
+  </section>
+
+  <section id="skills" class="skills-courses animate delay-2">
+    <h2>My Skills & Courses</h2>
+    <div class="card-container">
+      <div class="card">Fast Learner 🚀</div>
+      <div class="card">Work Under Pressure ⚡</div>
+      <div class="card">Adaptability 🔄</div>
+      <div class="card">Effective Communication 🗣️</div>
+      <div class="card">Quick Analytical Thinking 🧠</div>
+      <div class="card">Certified in Computer Science 💻</div>
+      <div class="card">English Language Certifications 📘</div>
+      <div class="card">Phone Maintenance Experience 🛠️</div>
+    </div>
+  </section>
+ 
+  <section id="contact" class="animate delay-3">
+    <h2>Contact Me</h2>
+    <form id="contact-form">
+      <label for="name">Name</label>
+      <input type="text" id="name" name="name" required>
+      <label for="email">Email</label>
+      <input type="email" id="email" name="email" required>
+      <label for="message">Message</label>
+      <textarea id="message" name="message" rows="4" required></textarea>
+      <button type="submit">Send</button>
+    </form>
+  </section>
+
+  <footer>
+    <p>Follow me on social media apps:</p>
+    <div class="social-icons">
+      <a href="https://x.com/abo_anwar88" target="_blank" rel="noopener"><img src="https://cdn-icons-png.flaticon.com/512/733/733579.png" alt="X (Twitter)"></a>
+      <a href="https://www.linkedin.com/in/sulaiman-aljutayli" target="_blank" rel="noopener"><img src="https://cdn-icons-png.flaticon.com/512/174/174857.png" alt="LinkedIn"></a>
+      <a href="https://github.com/saljutyli" target="_blank" rel="noopener"><img src="https://cdn-icons-png.flaticon.com/512/25/25231.png" alt="GitHub"></a>
+    </div>
+  </footer>
+
+  <div id="popup" style="
+    display: none;
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: #8B4513;
+    color: white;
+    padding: 15px 25px;
+    border-radius: 10px;
+    font-weight: bold;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    z-index: 999;
+    transition: opacity 0.3s ease;
+  "></div>
+
+  <script>
+    function showPopup(message) {
+      const popup = document.getElementById('popup');
+      popup.innerText = message;
+      popup.style.display = 'block';
+      popup.style.opacity = '1';
+      setTimeout(() => {
+        popup.style.opacity = '0';
+        setTimeout(() => {
+          popup.style.display = 'none';
+        }, 500);
+      }, 3000);
+    }
+
+    function showDate() {
+      const today = new Date();
+      const formatted = today.toLocaleDateString();
+      showPopup("Today's date is: " + formatted);
+    }
+
+    function showInfo() {
+      showPopup("You are viewing Suleiman's profile. Passionate about electronics and programming.");
+    }
+
+    function sayWelcome() {
+      showPopup("Welcome to my website! Glad you're here.");
+    }
+
+    // The page has no server, so the form opens the visitor's email app with the message filled in.
+    document.getElementById('contact-form').addEventListener('submit', function (event) {
+      event.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const message = document.getElementById('message').value.trim();
+      const subject = encodeURIComponent('Message from ' + name);
+      const body = encodeURIComponent(message + '\n\n' + name + ' (' + email + ')');
+      window.location.href = 'mailto:saljutyli@gmail.com?subject=' + subject + '&body=' + body;
+      showPopup('Opening your email app to send the message...');
+    });
+  </script>
+</body>
+</html>
